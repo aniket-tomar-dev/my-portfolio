@@ -1,6 +1,7 @@
 import { motion } from "framer-motion";
 import { ArrowDown, FileText, Mail, Github, Linkedin } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { Link } from "react-router-dom";
 
 export const Hero = () => {
   return (
@@ -8,10 +9,13 @@ export const Hero = () => {
       {/* Background Effects */}
       <div className="absolute inset-0 bg-grid opacity-30" />
       <div className="absolute inset-0 bg-radial-gradient" />
-      
+
       {/* Floating orbs */}
       <div className="absolute top-1/4 left-1/4 w-72 h-72 bg-primary/20 rounded-full blur-3xl animate-float" />
-      <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-purple-500/10 rounded-full blur-3xl animate-float" style={{ animationDelay: "-3s" }} />
+      <div
+        className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-purple-500/10 rounded-full blur-3xl animate-float"
+        style={{ animationDelay: "-3s" }}
+      />
 
       <div className="container mx-auto px-6 relative z-10">
         <div className="max-w-4xl mx-auto text-center">
@@ -26,7 +30,9 @@ export const Hero = () => {
               <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75"></span>
               <span className="relative inline-flex rounded-full h-2 w-2 bg-primary"></span>
             </span>
-            <span className="text-sm text-primary font-medium">Available for opportunities</span>
+            <span className="text-sm text-primary font-medium">
+              Available for opportunities
+            </span>
           </motion.div>
 
           {/* Main Title */}
@@ -36,8 +42,7 @@ export const Hero = () => {
             transition={{ duration: 0.5, delay: 0.1 }}
             className="font-display text-5xl md:text-7xl lg:text-8xl font-bold mb-6"
           >
-            Hi, I'm{" "}
-            <span className="text-gradient">Aniket Tomar</span>
+            Hi, I'm <span className="text-gradient">Aniket Tomar</span>
           </motion.h1>
 
           {/* Subtitle */}
@@ -57,7 +62,8 @@ export const Hero = () => {
             transition={{ duration: 0.5, delay: 0.3 }}
             className="text-lg md:text-xl text-muted-foreground/80 max-w-2xl mx-auto mb-10"
           >
-            Building scalable, user-focused web applications with clean code and real-world impact.
+            Building scalable, user-focused web applications with clean code and
+            real-world impact.
           </motion.p>
 
           {/* CTA Buttons */}
@@ -73,13 +79,26 @@ export const Hero = () => {
                 <ArrowDown className="ml-2 h-4 w-4" />
               </a>
             </Button>
-            <Button size="lg" variant="outline" className="text-base px-8 border-border hover:border-primary/50" asChild>
-              <a href="#" download>
+            <Button
+              size="lg"
+              variant="outline"
+              className="text-base px-8 border-border hover:border-primary/50"
+              asChild
+            >
+              <Link
+                to="https://drive.google.com/file/d/1IiWHHssD56w6HYLtGV3IgzKZ3jdSSOlf/view?usp=drive_link"
+                download
+              >
                 <FileText className="mr-2 h-4 w-4" />
-                Download Resume
-              </a>
+                View Resume
+              </Link>
             </Button>
-            <Button size="lg" variant="outline" className="text-base px-8 border-border hover:border-primary/50" asChild>
+            <Button
+              size="lg"
+              variant="outline"
+              className="text-base px-8 border-border hover:border-primary/50"
+              asChild
+            >
               <a href="#contact">
                 <Mail className="mr-2 h-4 w-4" />
                 Contact Me

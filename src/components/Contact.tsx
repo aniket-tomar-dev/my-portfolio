@@ -16,7 +16,7 @@ export const Contact = () => {
   const [formData, setFormData] = useState({
     name: "",
     email: "",
-    message: ""
+    message: "",
   });
 
   const handleSubmit = (e: React.FormEvent) => {
@@ -28,10 +28,12 @@ export const Contact = () => {
     setFormData({ name: "", email: "", message: "" });
   };
 
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
-    setFormData(prev => ({
+  const handleChange = (
+    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>,
+  ) => {
+    setFormData((prev) => ({
       ...prev,
-      [e.target.name]: e.target.value
+      [e.target.name]: e.target.value,
     }));
   };
 
@@ -39,27 +41,27 @@ export const Contact = () => {
     {
       icon: Mail,
       label: "Email",
-      value: "aniket.tomar@email.com",
-      href: "mailto:aniket.tomar@email.com"
+      value: "er.anikettomar573@gmail.com",
+      href: "mailto:er.anikettomar573@gmail.com?subject=Project%20Inquiry&body=Hello%20Aniket,%20I%20want%20to%20discuss%20a%20project%20with%20you.",
     },
     {
       icon: Github,
       label: "GitHub",
       value: "github.com/anikettomar",
-      href: "https://github.com"
+      href: "https://github.com/aniket-tomar-dev",
     },
     {
       icon: Linkedin,
       label: "LinkedIn",
       value: "linkedin.com/in/anikettomar",
-      href: "https://linkedin.com"
+      href: "https://linkedin.com",
     },
     {
       icon: MapPin,
       label: "Location",
       value: "India",
-      href: null
-    }
+      href: null,
+    },
   ];
 
   return (
@@ -80,21 +82,26 @@ export const Contact = () => {
             Let's Work <span className="text-gradient">Together</span>
           </h2>
           <p className="text-muted-foreground max-w-2xl mx-auto">
-            I'm always open to discussing new projects, creative ideas, or opportunities 
-            to be part of your vision. Let's connect!
+            I'm always open to discussing new projects, creative ideas, or
+            opportunities to be part of your vision. Let's connect!
           </p>
         </motion.div>
 
         <div className="grid lg:grid-cols-2 gap-12 max-w-5xl mx-auto">
-          {/* Contact Form */}
           <motion.div
             initial={{ opacity: 0, x: -30 }}
             animate={isInView ? { opacity: 1, x: 0 } : {}}
             transition={{ duration: 0.5, delay: 0.2 }}
           >
-            <form onSubmit={handleSubmit} className="glass rounded-2xl p-8 space-y-6">
+            <form
+              onSubmit={handleSubmit}
+              className="glass rounded-2xl p-8 space-y-6"
+            >
               <div>
-                <label htmlFor="name" className="block text-sm font-medium text-foreground mb-2">
+                <label
+                  htmlFor="name"
+                  className="block text-sm font-medium text-foreground mb-2"
+                >
                   Your Name
                 </label>
                 <Input
@@ -109,7 +116,10 @@ export const Contact = () => {
               </div>
 
               <div>
-                <label htmlFor="email" className="block text-sm font-medium text-foreground mb-2">
+                <label
+                  htmlFor="email"
+                  className="block text-sm font-medium text-foreground mb-2"
+                >
                   Your Email
                 </label>
                 <Input
@@ -125,7 +135,10 @@ export const Contact = () => {
               </div>
 
               <div>
-                <label htmlFor="message" className="block text-sm font-medium text-foreground mb-2">
+                <label
+                  htmlFor="message"
+                  className="block text-sm font-medium text-foreground mb-2"
+                >
                   Message
                 </label>
                 <Textarea
@@ -147,7 +160,6 @@ export const Contact = () => {
             </form>
           </motion.div>
 
-          {/* Contact Info */}
           <motion.div
             initial={{ opacity: 0, x: 30 }}
             animate={isInView ? { opacity: 1, x: 0 } : {}}
@@ -159,9 +171,9 @@ export const Contact = () => {
                 Contact Information
               </h3>
               <p className="text-muted-foreground leading-relaxed mb-8">
-                Feel free to reach out through any of these channels. I'm particularly 
-                interested in hearing about opportunities where I can contribute to 
-                meaningful projects.
+                Feel free to reach out through any of these channels. I'm
+                particularly interested in hearing about opportunities where I
+                can contribute to meaningful projects.
               </p>
 
               <div className="space-y-4">
@@ -177,7 +189,9 @@ export const Contact = () => {
                       <item.icon className="h-5 w-5 text-primary" />
                     </div>
                     <div>
-                      <p className="text-sm text-muted-foreground">{item.label}</p>
+                      <p className="text-sm text-muted-foreground">
+                        {item.label}
+                      </p>
                       {item.href ? (
                         <a
                           href={item.href}
